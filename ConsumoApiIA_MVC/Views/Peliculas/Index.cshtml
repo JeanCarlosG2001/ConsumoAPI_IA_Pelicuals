@@ -1,0 +1,14 @@
+﻿@model IEnumerable<ConsumoApiIA_MVC.Models.Pelicula>
+
+@{ ViewBag.Title = "Buscador de Películas"; }
+
+<h2>¡Buscador Mágico de Películas!</h2>
+
+@using (Html.BeginForm("Buscar", "Buscador", FormMethod.Get))
+{
+    <p>
+        Escribe el título:
+        <input type="text" name="titulo" />
+        <input type="submit" value="¡Buscar!" />
+    </p>
+}

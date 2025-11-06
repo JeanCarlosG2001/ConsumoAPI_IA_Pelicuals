@@ -1,0 +1,37 @@
+﻿@* 1. ¡LA REGLA MÁS IMPORTANTE!
+    Le decimos al mostrador qué "caja" (Modelo) va a recibir.
+    Le decimos: "¡Prepárate! ¡Te va a llegar una caja de tipo 'Pelicula'!"
+    (¡Ya está ajustado al nombre de tu proyecto!) *@
+@model ConsumoApiIA_MVC.Models.Pelicula
+
+@{
+    // 2. Le ponemos un título a la pestaña del navegador
+    ViewBag.Title = "Película Encontrada";
+}
+
+@* 3. INSTRUCCIONES DE QUÉ MOSTRAR *@
+
+<h2>@Model.Titulo</h2>
+<p><strong>Año:</strong> @Model.Anio</p>
+
+<img src="@Model.Poster" alt="Póster de @Model.Titulo" />
+
+<hr />
+
+@* 4. EL "BUZÓN MÁGICO" PARA GUARDAR *@
+
+@using (Html.BeginForm("Guardar", "Buscador", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.imdbID)
+    @Html.HiddenFor(model => model.Titulo)
+    @Html.HiddenFor(model => model.Anio)
+    @Html.HiddenFor(model => model.Poster)
+
+    <input type="submit" value="¡Guardar en mi Álbum!" class="btn btn-success" />
+}
+
+<hr />
+
+@* 5. EL ENLACE PARA VOLVER A EMPEZAR *@
+
+@Html.ActionLink("¡Buscar otra película!", "Index")
